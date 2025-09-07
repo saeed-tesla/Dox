@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dox Store - متجرك الإلكتروني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #f1c40f;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --success-color: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .contact-info {
+            text-align: left;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .language-selector {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+        }
+        
+        .language-selector select {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: var(--light-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-accent:hover {
+            background-color: #f39c12;
+        }
+        
+        .page {
+            display: none;
+            padding: 20px 0;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        .welcome-page {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .welcome-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-page h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .welcome-page p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 350px;
+            margin: 0 auto 30px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .auth-form {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .category-info {
+            padding: 15px;
+            text-align: center;
+            background: var(--dark-color);
+            color: white;
+        }
+        
+        .category-info h3 {
+            margin-bottom: 10px;
+        }
+        
+        .subcategories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .subcategory-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .subcategory-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .subcategory-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .subcategory-info {
+            padding: 10px;
+            text-align: center;
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #f9f9f9;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .product-gallery {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .gallery-thumb {
+            width: 30px;
+            height: 30px;
+            border-radius: 3px;
+            border: 2px solid white;
+            background-size: cover;
+            cursor: pointer;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background: #f39c12;
+        }
+        
+        .admin-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        
+        .back-btn {
+            margin-bottom: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: var(--success-color);
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                margin-top: 15px;
+                text-align: center;
+            }
+            
+            .categories, .products, .subcategories {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .hero-image {
+                height: 250px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="language-selector">
+            <select id="language-select">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="container header-content">
+            <div class="logo">Dox Store</div>
+            <div class="contact-info">
+                <h3>فيسبوك: Lap Store</h3>
+                <h3>واتساب: 01551674347</h3>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- صفحة الترحيب -->
+        <section id="welcome-page" class="page active-page">
+            <div class="welcome-page">
+                <div class="welcome-content">
+                    <h1>مرحبا بكم في متجر Dox Store لجميع المنتجات</h1>
+                    <p>اكتشف أحدث المنتجات التقنية والملابس والإكسسوارات بأفضل الأسعار</p>
+                    <div class="hero-image">
+                        <div>متجر الكترونيات وملابس واكسسوارات - كل ما تحتاجه في مكان واحد</div>
+                    </div>
+                    <button class="btn btn-accent" onclick="showPage('auth-page')">متابعة للتسوق <i class="fas fa-arrow-left"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة تسجيل الدخول -->
+        <section id="auth-page" class="page">
+            <div class="back-btn">
+                <button class="btn btn-secondary" onclick="showPage('welcome-page')"><i class="fas fa-arrow-right"></i> رجوع</button>
+            </div>
+            
+            <div class="auth-form">
+                <h2>تسجيل الدخول</h2>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني أو رقم الهاتف</label>
+                    <input type="text" id="email" placeholder="ادخل بريدك الإلكتروني أو رقم الهاتف">
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة السر</label>
+                    <input type="password" id="password" placeholder="ادخل كلمة السر">
+                </div>
+                <button class="btn" onclick="login()">تسجيل الدخول</button>
+                
+                <div class="form-options">
+                    <a href="#" onclick="showRegisterForm()">إنشاء حساب جديد</a>
+                    <a href="#" onclick="continueAsGuest()">المتابعة كزائر</a>
+                </div>
+                
+                <div id="register-form" class="hidden">
+                    <div class="form-group">
+                        <label for="new-email">البريد الإلكتروني</label>
+                        <input type="email" id="new-email" placeholder="ادخل بريدك الإلكتروني">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">كلمة السر</label>
+                        <input type="password" id="new-password" placeholder="اختر كلمة السر">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">تأكيد كلمة السر</label>
+                        <input type="password" id="confirm-password" placeholder="أكد كلمة السر">
+                    </div>
+                    <button class="btn" onclick="register()">إنشاء حساب</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة المتجر الرئيسية -->
+        <section id="store-page" class="page">
+            <div class="back-btn">
+                <button class="btn btn-secondary" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+            </div>
+            
+            <h2>أقسام المتجر</h2>
+            <div class="categories">
+                <div class="category-card" onclick="showSubcategories('laptops')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                    </div>
+                    <div class="category-info">
+                        <h3>لاب توب</h3>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showProducts('phones')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                    </div>
+                    <div class="category-info">
+                        <h3>الموبيل</h3>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showProducts('watches')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                    </div>
+                    <div class="category-info">
+                        <h3>الساعات الذكية</h3>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showProducts('headphones')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                    </div>
+                    <div class="category-info">
+                        <h3>السماعات</h3>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showProducts('clothes')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                    </div>
+                    <div class="category-info">
+                        <h3>الملابس</h3>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showProducts('accessories')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                    </div>
+                    <div class="category-info">
+                        <h3>الإكسسوارات</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الأقسام الفرعية للاب توب -->
+            <div id="laptops-subcategories" class="hidden">
+                <div class="back-btn">
+                    <button class="btn btn-secondary" onclick="hideSubcategories()"><i class="fas fa-arrow-right"></i> رجوع للأقسام الرئيسية</button>
+                </div>
+                <h3>أقسام اللاب توب</h3>
+                <div class="subcategories">
+                    <div class="subcategory-card" onclick="showProducts('hp-laptops')">
+                        <div class="subcategory-image" style="background-image: url('https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                        </div>
+                        <div class="subcategory-info">
+                            <h4>HP</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="subcategory-card" onclick="showProducts('dell-laptops')">
+                        <div class="subcategory-image" style="background-image: url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                        </div>
+                        <div class="subcategory-info">
+                            <h4>Dell</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="subcategory-card" onclick="showProducts('lenovo-laptops')">
+                        <div class="subcategory-image" style="background-image: url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                        </div>
+                        <div class="subcategory-info">
+                            <h4>Lenovo</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="subcategory-card" onclick="showProducts('macbook-laptops')">
+                        <div class="subcategory-image" style="background-image: url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80')">
+                        </div>
+                        <div class="subcategory-info">
+                            <h4>MacBook</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- لوحة المشرف -->
+            <div id="admin-panel" class="admin-panel hidden">
+                <h3>لوحة المشرف</h3>
+                <div class="form-group">
+                    <label for="product-name">اسم المنتج</label>
+                    <input type="text" id="product-name" placeholder="اسم المنتج">
+                </div>
+                <div class="form-group">
+                    <label for="product-category">القسم</label>
+                    <select id="product-category">
+                        <option value="laptops">لاب توب</option>
+                        <option value="hp-laptops">لاب توب - HP</option>
+                        <option value="dell-laptops">لاب توب - Dell</option>
+                        <option value="lenovo-laptops">لاب توب - Lenovo</option>
+                        <option value="macbook-laptops">لاب توب - MacBook</option>
+                        <option value="phones">الموبيل</option>
+                        <option value="watches">الساعات الذكية</option>
+                        <option value="headphones">السماعات</option>
+                        <option value="clothes">الملابس</option>
+                        <option value="accessories">الإكسسوارات</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">المواصفات</label>
+                    <textarea id="product-description" rows="3" placeholder="مواصفات المنتج"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">السعر</label>
+                    <input type="number" id="product-price" placeholder="السعر">
+                </div>
+                <div class="form-group">
+                    <label for="product-images">صور المنتج (يمكن اختيار أكثر من صورة)</label>
+                    <input type="file" id="product-images" accept="image/*" multiple>
+                </div>
+                <button class="btn" onclick="addProduct()">إضافة المنتج</button>
+            </div>
+        </section>
+
+        <!-- صفحة المنتجات -->
+        <section id="products-page" class="page">
+            <div class="back-btn">
+                <button class="btn btn-secondary" onclick="goBackToCategories()"><i class="fas fa-arrow-right"></i> رجوع</button>
+            </div>
+            
+            <h2 id="products-title">منتجات القسم</h2>
+            
+            <div id="products-container" class="products">
+                <!-- سيتم ملء هذا القسم بالمنتجات ديناميكياً -->
+            </div>
+        </section>
+    </div>
+
+    <div id="notification" class="notification">تمت العملية بنجاح!</div>
+
+    <script>
+        // بيانات التطبيق
+        let currentUser = null;
+        let currentCategory = null;
+        let currentLanguage = 'ar';
+        let lastPage = 'store-page';
+        
+        // بيانات المستخدمين والمنتجات (سيتم تخزينها في localStorage)
+        let users = JSON.parse(localStorage.getItem('doxStoreUsers')) || [];
+        let products = JSON.parse(localStorage.getItem('doxStoreProducts')) || [];
+        
+        // عناصر DOM
+        const notification = document.getElementById('notification');
+        const languageSelect = document.getElementById('language-select');
+        
+        // عرض صفحة معينة وإخفاء الآخرين
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            document.getElementById(pageId).classList.add('active-page');
+            lastPage = pageId;
+        }
+        
+        // تسجيل الدخول
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                showNotification('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            // التحقق من بيانات المدير
+            if (email === 'admin' && password === 'Dox2050') {
+                currentUser = { email: 'admin', isAdmin: true };
+                showPage('store-page');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                showNotification('مرحباً يا مشرف!');
+                return;
+            }
+            
+            // البحث عن المستخدم
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                showPage('store-page');
+                document.getElementById('admin-panel').classList.add('hidden');
+                showNotification('تم تسجيل الدخول بنجاح');
+            } else {
+                showNotification('البريد الإلكتروني أو كلمة السر غير صحيحة');
+            }
+        }
+        
+        // تسجيل الخروج
+        function logout() {
+            currentUser = null;
+            showPage('welcome-page');
+            showNotification('تم تسجيل الخروج بنجاح');
+        }
+        
+        // عرض نموذج التسجيل
+        function showRegisterForm() {
+            document.getElementById('register-form').classList.remove('hidden');
+        }
+        
+        // تسجيل مستخدم جديد
+        function register() {
+            const email = document.getElementById('new-email').value;
+            const password = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (!email || !password || !confirmPassword) {
+                showNotification('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('كلمة السر غير متطابقة');
+                return;
+            }
+            
+            // التحقق من أن المستخدم غير مسجل مسبقاً
+            if (users.find(u => u.email === email)) {
+                showNotification('هذا البريد الإلكتروني مسجل مسبقاً');
+                return;
+            }
+            
+            // إضافة المستخدم
+            users.push({ email, password });
+            localStorage.setItem('doxStoreUsers', JSON.stringify(users));
+            
+            showNotification('تم إنشاء الحساب بنجاح');
+            
+            // مسح الحقول وإعادة العرض لنموذج تسجيل الدخول
+            document.getElementById('new-email').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            document.getElementById('register-form').classList.add('hidden');
+        }
+        
+        // المتابعة كزائر
+        function continueAsGuest() {
+            currentUser = { isGuest: true };
+            showPage('store-page');
+            document.getElementById('admin-panel').classList.add('hidden');
+        }
+        
+        // عرض الأقسام الفرعية للاب توب
+        function showSubcategories(category) {
+            if (category === 'laptops') {
+                document.getElementById('laptops-subcategories').classList.remove('hidden');
+            }
+        }
+        
+        // إخفاء الأقسام الفرعية
+        function hideSubcategories() {
+            document.getElementById('laptops-subcategories').classList.add('hidden');
+        }
+        
+        // عرض منتجات قسم معين
+        function showProducts(category) {
+            currentCategory = category;
+            document.getElementById('products-title').textContent = `منتجات ${getCategoryName(category)}`;
+            displayProducts(category);
+            showPage('products-page');
+        }
+        
+        // الرجوع إلى الأقسام
+        function goBackToCategories() {
+            if (currentCategory && (currentCategory.includes('laptops') || currentCategory === 'laptops')) {
+                showPage('store-page');
+                document.getElementById('laptops-subcategories').classList.remove('hidden');
+            } else {
+                showPage('store-page');
+            }
+        }
+        
+        // عرض المنتجات
+        function displayProducts(category) {
+            const productsContainer = document.getElementById('products-container');
+            productsContainer.innerHTML = '';
+            
+            let filteredProducts = products.filter(p => p.category === category);
+            
+            if (filteredProducts.length === 0) {
+                productsContainer.innerHTML = '<p>لا توجد منتجات في هذا القسم بعد</p>';
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // استخدام أيقونة إذا لم توجد صورة
+                let imageContent = `<div class="product-image" style="display:flex; align-items:center; justify-content:center; background:#f9f9f9"><i class="fas fa-image" style="font-size:40px; color:#777;"></i></div>`;
+                
+                // إذا كان هناك صور محفوظة
+                if (product.images && product.images.length > 0) {
+                    let galleryThumbs = '';
+                    product.images.forEach((img, index) => {
+                        galleryThumbs += `<div class="gallery-thumb" style="background-image: url('${img}')" onclick="changeProductImage(this, '${img}')"></div>`;
+                    });
+                    
+                    imageContent = `
+                        <div class="product-image" style="background-image: url('${product.images[0]}')">
+                            <div class="product-gallery">
+                                ${galleryThumbs}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                productCard.innerHTML = `
+                    ${imageContent}
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-price">${product.price} جنيه</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-shopping-cart"></i> أضف إلى السلة
+                        </button>
+                    </div>
+                `;
+                
+                productsContainer.appendChild(productCard);
+            });
+        }
+        
+        // تغيير صورة المنتج الرئيسية
+        function changeProductImage(thumbElement, imageUrl) {
+            const productImage = thumbElement.closest('.product-image');
+            productImage.style.backgroundImage = `url('${imageUrl}')`;
+        }
+        
+        // إضافة منتج إلى السلة
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                // افتح رابط الواتساب برسالة تحتوي على تفاصيل المنتج
+                const message = `أريد شراء المنتج: ${product.name} - السعر: ${product.price} جنيه`;
+                const whatsappUrl = `https://wa.me/201551674347?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+                showNotification('تم فتح الواتساب لإكمال عملية الشراء');
+            }
+        }
+        
+        // إضافة منتج جديد
+        function addProduct() {
+            if (!currentUser || !currentUser.isAdmin) {
+                showNotification('ليس لديك صلاحية لإضافة منتجات');
+                return;
+            }
+            
+            const name = document.getElementById('product-name').value;
+            const category = document.getElementById('product-category').value;
+            const description = document.getElementById('product-description').value;
+            const price = document.getElementById('product-price').value;
+            const imagesInput = document.getElementById('product-images');
+            
+            if (!name || !description || !price) {
+                showNotification('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            const newProduct = {
+                id: Date.now(),
+                name,
+                category,
+                description,
+                price,
+                images: []
+            };
+            
+            // معالجة صور المنتج إذا تم تحميلها
+            if (imagesInput.files.length > 0) {
+                const files = imagesInput.files;
+                let processedImages = 0;
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        newProduct.images.push(e.target.result);
+                        processedImages++;
+                        
+                        if (processedImages === files.length) {
+                            products.push(newProduct);
+                            localStorage.setItem('doxStoreProducts', JSON.stringify(products));
+                            showNotification('تم إضافة المنتج بنجاح');
+                            resetProductForm();
+                        }
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            } else {
+                products.push(newProduct);
+                localStorage.setItem('doxStoreProducts', JSON.stringify(products));
+                showNotification('تم إضافة المنتج بنجاح');
+                resetProductForm();
+            }
+        }
+        
+        // إعادة تعيين نموذج إضافة المنتج
+        function resetProductForm() {
+            document.getElementById('product-name').value = '';
+            document.getElementById('product-description').value = '';
+            document.getElementById('product-price').value = '';
+            document.getElementById('product-images').value = '';
+        }
+        
+        // عرض الإشعارات
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // الحصول على اسم القسم بالعربية
+        function getCategoryName(category) {
+            const categories = {
+                'laptops': 'لاب توب',
+                'hp-laptops': 'لاب توب - HP',
+                'dell-laptops': 'لاب توب - Dell',
+                'lenovo-laptops': 'لاب توب - Lenovo',
+                'macbook-laptops': 'لاب توب - MacBook',
+                'phones': 'الموبيل',
+                'watches': 'الساعات الذكية',
+                'headphones': 'السماعات',
+                'clothes': 'الملابس',
+                'accessories': 'الإكسسوارات'
+            };
+            
+            return categories[category] || category;
+        }
+        
+        // تغيير اللغة
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            if (lang === 'ar') {
+                document.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                // يمكن إضافة المزيد من التغييرات للغة العربية هنا
+            } else {
+                document.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                // يمكن إضافة المزيد من التغييرات للغة الإنجليزية هنا
+            }
+        }
+        
+        // تهيئة التطبيق
+        function initApp() {
+            // إضافة بعض المنتجات الافتراضية إذا لم يكن هناك منتجات
+            if (products.length === 0) {
+                products = [
+                    {
+                        id: 1,
+                        name: 'لابتوب HP Pavilion',
+                        category: 'hp-laptops',
+                        description: 'معالج Core i5، ذاكرة 8GB، قرص صلب 1TB',
+                        price: 15000,
+                        images: [
+                            'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                            'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'
+                        ]
+                    },
+                    {
+                        id: 2,
+                        name: 'لابتوب Dell Inspiron',
+                        category: 'dell-laptops',
+                        description: 'معالج Core i7، ذاكرة 16GB، قرص صلب 512GB SSD',
+                        price: 18000,
+                        images: [
+                            'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                            'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'
+                        ]
+                    },
+                    {
+                        id: 3,
+                        name: 'سماعات لاسلكية',
+                        category: 'headphones',
+                        description: 'سماعات بلوتوث عالية الجودة',
+                        price: 800,
+                        images: [
+                            'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'
+                        ]
+                    },
+                    {
+                        id: 4,
+                        name: 'ساعة ذكية',
+                        category: 'watches',
+                        description: 'ساعة ذكية مع شاشة لمس ومقاومة للماء',
+                        price: 1200,
+                        images: [
+                            'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'
+                        ]
+                    }
+                ];
+                localStorage.setItem('doxStoreProducts', JSON.stringify(products));
+            }
+            
+            // إضافة مستخدم admin إذا لم يكن موجوداً
+            if (!users.find(u => u.email === 'admin')) {
+                users.push({ email: 'admin', password: 'Dox2050' });
+                localStorage.setItem('doxStoreUsers', JSON.stringify(users));
+            }
+            
+            // إعداد مستمع لتغيير اللغة
+            languageSelect.addEventListener('change', function() {
+                changeLanguage(this.value);
+            });
+        }
+        
+        // تشغيل التطبيق
+        initApp();
+    </script>
+</body>
+</html>
